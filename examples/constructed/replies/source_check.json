@@ -1,0 +1,8 @@
+{
+  "replies": [
+    {"findings": [{"field": "particle_size", "verdict": "unsupported",
+                   "evidence": "The XRD Scherrer size of sample A was 18 nm, and TEM showed a spherical morphology.",
+                   "note": "18 nm is the XRD crystallite size; no particle size is stated for sample A."}]},
+    {"findings": []}
+  ]
+}

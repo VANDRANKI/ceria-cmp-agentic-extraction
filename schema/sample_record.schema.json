@@ -1,0 +1,2423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SampleRecordAbrasiveConcentration": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Abrasive concentration value. The guard applies to the wt% basis only.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Abrasive concentration unit.",
+          "enum": [
+            "wt%",
+            "M",
+            "g/L",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordAbrasiveConcentration",
+      "type": "object"
+    },
+    "SampleRecordAdditive": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additive name.",
+          "title": "Name"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additive function.",
+          "enum": [
+            "oxidiser",
+            "complexant",
+            "inhibitor",
+            "dispersant",
+            "surfactant",
+            "stabiliser",
+            null
+          ],
+          "title": "Type"
+        },
+        "concentration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordAdditiveConcentration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additive concentration value. Guard: ≥ 0."
+        }
+      },
+      "title": "SampleRecordAdditive",
+      "type": "object"
+    },
+    "SampleRecordAdditiveConcentration": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additive concentration value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Additive concentration unit as reported.",
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordAdditiveConcentration",
+      "type": "object"
+    },
+    "SampleRecordCmp": {
+      "properties": {
+        "process": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcess"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "performance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpPerformance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SampleRecordCmp",
+      "type": "object"
+    },
+    "SampleRecordCmpPerformance": {
+      "properties": {
+        "mrr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpPerformanceMrr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Material removal rate. Guard: 0 to 10000."
+        },
+        "wiwnu": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Within-wafer nonuniformity in percent, no unit slot. Guard: 0 to 100.",
+          "title": "Wiwnu"
+        },
+        "defects": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Defect count, no unit slot. Guard: 0 to 100000.",
+          "title": "Defects"
+        },
+        "dishing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpPerformanceDishing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dishing. Guard: 0 to 1000."
+        },
+        "selectivity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Removal selectivity, a unitless ratio. Guard: 0 to 1000.",
+          "title": "Selectivity"
+        },
+        "roughness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpPerformanceRoughness"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Surface roughness. Guard: 0 to 1000."
+        },
+        "film_stress": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpPerformanceFilmStress"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Film stress, signed. Guard: -10000 to 10000."
+        },
+        "endpoint_detection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Endpoint detection method.",
+          "examples": [
+            "motor current",
+            "optical",
+            "timed"
+          ],
+          "title": "Endpoint Detection"
+        }
+      },
+      "title": "SampleRecordCmpPerformance",
+      "type": "object"
+    },
+    "SampleRecordCmpPerformanceDishing": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dishing.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dishing unit.",
+          "enum": [
+            "nm",
+            "Å",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpPerformanceDishing",
+      "type": "object"
+    },
+    "SampleRecordCmpPerformanceFilmStress": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Film stress, signed.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Film stress unit.",
+          "enum": [
+            "MPa",
+            "GPa",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpPerformanceFilmStress",
+      "type": "object"
+    },
+    "SampleRecordCmpPerformanceMrr": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Material removal rate.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Material removal rate unit.",
+          "enum": [
+            "nm/min",
+            "Å/min",
+            "µm/min",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpPerformanceMrr",
+      "type": "object"
+    },
+    "SampleRecordCmpPerformanceRoughness": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Surface roughness.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Roughness unit.",
+          "enum": [
+            "nm",
+            "Å",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpPerformanceRoughness",
+      "type": "object"
+    },
+    "SampleRecordCmpProcess": {
+      "properties": {
+        "downforce": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessDownforce"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Downforce or polishing pressure in the reported unit, not a single normalized quantity. Guard: 0 to 100."
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessSpeed"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Platen or rotational speed. Guard: 0 to 1000."
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessFlow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry flow rate. Guard: 0 to 1000."
+        },
+        "polishing_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessPolishingTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Polishing time. Guard: 0 to 10000."
+        },
+        "carrier_speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessCarrierSpeed"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carrier speed. Guard: 0 to 1000."
+        },
+        "back_pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessBackPressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Back pressure. Guard: 0 to 100."
+        },
+        "pad_conditioning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordCmpProcessPadConditioning"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pad conditioning load in the reported unit, not a single normalized quantity. Guard: 0 to 100."
+        },
+        "cleaning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Post-CMP cleaning.",
+          "examples": [
+            "brush",
+            "megasonic",
+            "DI rinse"
+          ],
+          "title": "Cleaning"
+        }
+      },
+      "title": "SampleRecordCmpProcess",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessBackPressure": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Back pressure.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Back pressure unit.",
+          "enum": [
+            "psi",
+            "kPa",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessBackPressure",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessCarrierSpeed": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carrier speed.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carrier speed unit.",
+          "enum": [
+            "rpm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessCarrierSpeed",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessDownforce": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Downforce or polishing pressure in the reported unit, not a single normalized quantity.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Downforce unit, pressure (psi, kPa) or force (N).",
+          "enum": [
+            "psi",
+            "kPa",
+            "N",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessDownforce",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessFlow": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry flow rate.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry flow rate unit.",
+          "enum": [
+            "mL/min",
+            "L/min",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessFlow",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessPadConditioning": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pad conditioning load in the reported unit, not a single normalized quantity.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pad conditioning unit, pressure (psi) or force (N, lbf).",
+          "enum": [
+            "psi",
+            "N",
+            "lbf",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessPadConditioning",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessPolishingTime": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Polishing time.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Polishing time unit.",
+          "enum": [
+            "min",
+            "s",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessPolishingTime",
+      "type": "object"
+    },
+    "SampleRecordCmpProcessSpeed": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Platen or rotational speed.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Platen speed unit.",
+          "enum": [
+            "rpm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCmpProcessSpeed",
+      "type": "object"
+    },
+    "SampleRecordConductivity": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Conductivity of the particle dispersion.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Conductivity unit.",
+          "enum": [
+            "µS/cm",
+            "mS/cm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordConductivity",
+      "type": "object"
+    },
+    "SampleRecordCrystalliteSize": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Crystallite size, the coherent-domain measure, typically from X-ray line broadening.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Crystallite size unit.",
+          "enum": [
+            "nm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordCrystalliteSize",
+      "type": "object"
+    },
+    "SampleRecordDensity": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry density value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Density unit.",
+          "enum": [
+            "g/cm^3",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordDensity",
+      "type": "object"
+    },
+    "SampleRecordDopingConcentration": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dopant concentration value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dopant concentration unit.",
+          "examples": [
+            "mol%",
+            "wt%"
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordDopingConcentration",
+      "type": "object"
+    },
+    "SampleRecordDryingTemperature": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Drying temperature.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Drying temperature unit.",
+          "examples": [
+            "°C"
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordDryingTemperature",
+      "type": "object"
+    },
+    "SampleRecordDryingTime": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Drying time value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Drying time unit.",
+          "examples": [
+            "h"
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordDryingTime",
+      "type": "object"
+    },
+    "SampleRecordFiltrationCutoff": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Filter cutoff size value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Filter cutoff size unit.",
+          "enum": [
+            "µm",
+            "nm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordFiltrationCutoff",
+      "type": "object"
+    },
+    "SampleRecordFinalConductivity": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Final conductivity value used to describe the washing procedure.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Conductivity unit.",
+          "examples": [
+            "µS/cm"
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordFinalConductivity",
+      "type": "object"
+    },
+    "SampleRecordParticleSize": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Particle size, including aggregation, from microscopy or scattering.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Particle size unit.",
+          "enum": [
+            "nm",
+            "µm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordParticleSize",
+      "type": "object"
+    },
+    "SampleRecordPrecipitantConcentration": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Precipitant concentration value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Precipitant concentration unit.",
+          "enum": [
+            "M",
+            "mM",
+            "wt%",
+            "g/L",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordPrecipitantConcentration",
+      "type": "object"
+    },
+    "SampleRecordPrecursorConcentration": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Precursor concentration value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Precursor concentration unit.",
+          "enum": [
+            "M",
+            "mM",
+            "wt%",
+            "mol%",
+            "g/L",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordPrecursorConcentration",
+      "type": "object"
+    },
+    "SampleRecordProcessStep": {
+      "properties": {
+        "process": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step name from controlled ontology.",
+          "examples": [
+            "precipitation",
+            "milling",
+            "centrifugation",
+            "filtration",
+            "washing",
+            "calcination",
+            "drying",
+            "aging",
+            "stirring",
+            "hydrothermal"
+          ],
+          "title": "Process"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordProcessStepTemperature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step temperature value. Guard: -20 to 1200 °C."
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordProcessStepTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step duration value. Guard: 0 to 1e+06."
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SampleRecordProcessStepSpeed"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Speed (e.g: rpm for centrifuge/milling). Guard: 0 to 60000."
+        },
+        "cycles": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Number of cycles (washing/centrifuge). Guard: 0 to 100.",
+          "title": "Cycles"
+        },
+        "ph": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reported pH associated with a process step, unitless. Guard: 0 to 14.",
+          "title": "Ph"
+        },
+        "atmosphere": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Atmosphere associated with the step.",
+          "examples": [
+            "air",
+            "N2",
+            "Ar",
+            "O2",
+            "H2",
+            "vacuum",
+            "inert"
+          ],
+          "title": "Atmosphere"
+        },
+        "solvent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Solvent associated with the step.",
+          "examples": [
+            "water",
+            "DI water",
+            "ethanol",
+            "ethylene glycol"
+          ],
+          "title": "Solvent"
+        }
+      },
+      "title": "SampleRecordProcessStep",
+      "type": "object"
+    },
+    "SampleRecordProcessStepSpeed": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Speed (e.g: rpm for centrifuge/milling).",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Speed unit.",
+          "enum": [
+            "rpm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordProcessStepSpeed",
+      "type": "object"
+    },
+    "SampleRecordProcessStepTemperature": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step temperature value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step temperature unit.",
+          "enum": [
+            "°C",
+            "K",
+            "°F",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordProcessStepTemperature",
+      "type": "object"
+    },
+    "SampleRecordProcessStepTime": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step duration value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step duration unit.",
+          "enum": [
+            "h",
+            "min",
+            "s",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordProcessStepTime",
+      "type": "object"
+    },
+    "SampleRecordShellThickness": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Coating thickness.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Coating thickness unit.",
+          "examples": [
+            "nm"
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordShellThickness",
+      "type": "object"
+    },
+    "SampleRecordSlurryConductivity": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Conductivity of the formulated slurry.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry conductivity unit.",
+          "enum": [
+            "µS/cm",
+            "mS/cm",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordSlurryConductivity",
+      "type": "object"
+    },
+    "SampleRecordSolidsContent": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Solids content value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Solids content unit.",
+          "enum": [
+            "wt%",
+            "vol%",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordSolidsContent",
+      "type": "object"
+    },
+    "SampleRecordSurfaceArea": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Specific surface area value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Specific surface area unit.",
+          "enum": [
+            "m^2/g",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordSurfaceArea",
+      "type": "object"
+    },
+    "SampleRecordViscosity": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Slurry viscosity value.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Viscosity unit.",
+          "enum": [
+            "cP",
+            "mPa·s",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordViscosity",
+      "type": "object"
+    },
+    "SampleRecordZetaPotential": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Zeta potential value, signed.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Zeta potential unit.",
+          "enum": [
+            "mV",
+            null
+          ],
+          "title": "Unit"
+        }
+      },
+      "title": "SampleRecordZetaPotential",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "sample_id": {
+      "description": "UniqueSampleID built from the distinguishing conditions, e.g. Ce3+_1:1_RT or Ce3+_1:1_80C.",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "section": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Paper section holding the main description.",
+      "enum": [
+        "Methods",
+        "Results",
+        "Supplement",
+        null
+      ],
+      "title": "Section"
+    },
+    "contains_polish_step": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Does this record include CMP polishing parameters?",
+      "title": "Contains Polish Step"
+    },
+    "precursor_chemical": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Primary cerium precursor chemical name/formula.",
+      "title": "Precursor Chemical"
+    },
+    "precursor_concentration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordPrecursorConcentration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Precursor concentration value. Guard: 0 to 10000."
+    },
+    "precipitant": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Base/precipitant chemical, e.g. NH4OH, NaOH, urea.",
+      "title": "Precipitant"
+    },
+    "precipitant_concentration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordPrecipitantConcentration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Precipitant concentration value. Guard: 0 to 10000."
+    },
+    "molar_ratio": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Stoichiometric ratio (e.g: Ce:OH−), as a ratio such as 1:2.",
+      "pattern": "^\\d+(:\\d+)+$",
+      "title": "Molar Ratio"
+    },
+    "synthesis_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Overall synthesis route.",
+      "enum": [
+        "coprecipitation",
+        "hydrothermal",
+        "sol-gel",
+        "calcination",
+        "solvothermal",
+        "precipitation",
+        "other",
+        null
+      ],
+      "title": "Synthesis Method"
+    },
+    "process_steps": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/SampleRecordProcessStep"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Process Steps"
+    },
+    "wash_cycles": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Total wash cycles. Guard: 0 to 100.",
+      "title": "Wash Cycles"
+    },
+    "wash_solvents": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solvents used during washing.",
+      "examples": [
+        "water",
+        "DI water",
+        "ethanol",
+        "isopropanol",
+        "acetone",
+        "methanol"
+      ],
+      "title": "Wash Solvents"
+    },
+    "separation_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solid/liquid separation method.",
+      "enum": [
+        "centrifugation",
+        "filtration",
+        "magnetic separation",
+        null
+      ],
+      "title": "Separation Method"
+    },
+    "final_conductivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordFinalConductivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Final conductivity value used to describe the washing procedure. Guard: 0 to 1000."
+    },
+    "drying_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Drying method.",
+      "enum": [
+        "oven",
+        "vacuum",
+        "freeze",
+        "air drying",
+        null
+      ],
+      "title": "Drying Method"
+    },
+    "drying_temperature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordDryingTemperature"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Drying temperature. Guard: 0 to 300 °C."
+    },
+    "drying_time": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordDryingTime"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Drying time value. Guard: 0 to 100 h."
+    },
+    "dopant_element": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Dopant element symbol.",
+      "pattern": "^[A-Z][a-z]?$",
+      "title": "Dopant Element"
+    },
+    "doping_concentration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordDopingConcentration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Dopant concentration value. Guard: 0 to 100."
+    },
+    "doping_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Doping method.",
+      "enum": [
+        "coprecipitation",
+        "impregnation",
+        "sol-gel",
+        "solid-state reaction",
+        null
+      ],
+      "title": "Doping Method"
+    },
+    "coating_material": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Surface coating material.",
+      "title": "Coating Material"
+    },
+    "coating_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Coating method.",
+      "enum": [
+        "sol-gel coating",
+        "chemical deposition",
+        "physical adsorption",
+        null
+      ],
+      "title": "Coating Method"
+    },
+    "shell_thickness": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordShellThickness"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Coating thickness. Guard: 0 to 1000."
+    },
+    "particle_size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordParticleSize"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Particle size, including aggregation, from microscopy or scattering. Guard: 0 to 10000."
+    },
+    "measurement_method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Measurement method. One value per record, not bound to a specific size field.",
+      "enum": [
+        "TEM",
+        "SEM",
+        "HR-TEM",
+        "FE-SEM",
+        "DLS",
+        "XRD",
+        null
+      ],
+      "title": "Measurement Method"
+    },
+    "crystallite_size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordCrystalliteSize"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Crystallite size, the coherent-domain measure, typically from X-ray line broadening. Guard: 0 to 1000."
+    },
+    "morphology": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Particle shape.",
+      "examples": [
+        "spherical",
+        "cubic",
+        "rod",
+        "polyhedral",
+        "irregular",
+        "plate"
+      ],
+      "title": "Morphology"
+    },
+    "zeta_potential": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordZetaPotential"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Zeta potential value, signed. Guard: -200 to 200."
+    },
+    "surface_area": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordSurfaceArea"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Specific surface area value. Guard: 0 to 1000."
+    },
+    "conductivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordConductivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Conductivity of the particle dispersion. Guard: 0 to 1000."
+    },
+    "surface_functional_groups": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Surface functional groups.",
+      "examples": [
+        "OH",
+        "NO3",
+        "CH3",
+        "COO−"
+      ],
+      "title": "Surface Functional Groups"
+    },
+    "abrasive_concentration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordAbrasiveConcentration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Abrasive concentration value. The guard applies to the wt% basis only. Guard: 0 to 100 wt%."
+    },
+    "solids_content": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordSolidsContent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Solids content value. Guard: 0 to 100."
+    },
+    "ph_control_agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "pH adjusting agent, e.g. KOH, HNO3, NH4OH.",
+      "title": "Ph Control Agent"
+    },
+    "additives": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/SampleRecordAdditive"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Slurry additives, each with name, type and concentration.",
+      "title": "Additives"
+    },
+    "viscosity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordViscosity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Slurry viscosity value. Guard: 0 to 1000."
+    },
+    "stability": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Slurry dispersion stability.",
+      "examples": [
+        "stable",
+        "settles",
+        "flocculates"
+      ],
+      "title": "Stability"
+    },
+    "filtration_cutoff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordFiltrationCutoff"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Filter cutoff size value. Guard: 0 to 1000."
+    },
+    "final_ph": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Final slurry pH, unitless. Guard: 0 to 14.",
+      "title": "Final Ph"
+    },
+    "particle_size_distribution": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Particle size distribution descriptor.",
+      "examples": [
+        "monomodal",
+        "bimodal",
+        "broad",
+        "narrow"
+      ],
+      "title": "Particle Size Distribution"
+    },
+    "agglomeration": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Degree of agglomeration in the slurry.",
+      "examples": [
+        "none",
+        "mild",
+        "severe"
+      ],
+      "title": "Agglomeration"
+    },
+    "density": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordDensity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Slurry density value. Guard: 0 to 10."
+    },
+    "slurry_conductivity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordSlurryConductivity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Conductivity of the formulated slurry. Guard: 0 to 1000."
+    },
+    "cmp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SampleRecordCmp"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "sample_id"
+  ],
+  "title": "SampleRecord",
+  "type": "object"
+}

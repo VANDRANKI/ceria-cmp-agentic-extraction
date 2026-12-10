@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "paper_id": {
+      "description": "Stable internal ID for the paper (hash or DOI-derived).",
+      "pattern": "^(uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|sha1:[0-9a-f]{20})$",
+      "title": "Paper Id",
+      "type": "string"
+    },
+    "doi": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Digital Object Identifier.",
+      "pattern": "(?i)^10\\.\\d{4,9}/[-._;()/:A-Z0-9]+$",
+      "title": "Doi"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Paper title.",
+      "title": "Title"
+    },
+    "year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Publication year. Guard: 2000 to current year + 1.",
+      "title": "Year"
+    },
+    "authors": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Ordered list of authors (Last, First).",
+      "pattern": "^[^,]+, [^,]+( \\*ORCID: \\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX])?$",
+      "title": "Authors"
+    },
+    "zotero_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Link to item in Zotero library.",
+      "pattern": "^([A-Z0-9]{8}|https?://(www\\.)?zotero\\.org/.+/items/[A-Z0-9]{8})$",
+      "title": "Zotero Id"
+    },
+    "open_access": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Open access indicator.",
+      "title": "Open Access"
+    },
+    "modalities_present": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Data modalities present.",
+      "examples": [
+        [
+          "text",
+          "table",
+          "figure",
+          "graph",
+          "supplement",
+          "chart"
+        ]
+      ],
+      "title": "Modalities Present"
+    }
+  },
+  "required": [
+    "paper_id"
+  ],
+  "title": "PaperMetadata",
+  "type": "object"
+}

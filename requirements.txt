@@ -1,0 +1,18 @@
+# Versions used in the paper
+pandas==2.2.3
+numpy==2.2.6
+scipy==1.15.3
+plotly==6.0.1
+matplotlib==3.10.3
+seaborn==0.13.2
+pydantic==2.11.*
+PyYAML==6.0.2
+
+# Service clients
+pyzotero
+requests
+mistralai>=1.0
+google-genai>=1.0
+openai>=1.0
+python-dotenv
+

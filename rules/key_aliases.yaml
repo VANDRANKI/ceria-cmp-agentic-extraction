@@ -1,0 +1,102 @@
+# Key mapping from raw extraction keys to the field inventory.
+#
+# paths   nested raw paths and the canonical inventory path they correspond to. Raw records
+#         can use nested aliases such as washing_procedure, drying_conditions, doping and
+#         surface_modification. A raw path ending in [] holds repeated measurements;
+#         the first is kept in the record and the others in the sidecar. A target under
+#         process_steps[] is written to the reaction step of the record. doping_status is not a
+#         field: a stated doping status is kept in the sidecar of dopant_element.
+# labels  open keys from the figure pass (image_details_extractor), compared after
+#         normalization (lower case, words joined by "_", a unit in parentheses removed).
+#         Only labels with a single meaning are listed. Other figure keys stay unmapped and
+#         are kept in the sidecar for review.
+
+paths:
+  abrasive_synthesis.precursor_chemical: precursor_chemical
+  abrasive_synthesis.precursor: precursor_chemical
+  abrasive_synthesis.precursor_concentration: precursor_concentration
+  abrasive_synthesis.precipitant_type: precipitant
+  abrasive_synthesis.precipitant: precipitant
+  abrasive_synthesis.precipitant_concentration: precipitant_concentration
+  abrasive_synthesis.molar_ratio: molar_ratio
+  abrasive_synthesis.synthesis_route: synthesis_method
+  abrasive_synthesis.synthesis_method: synthesis_method
+  abrasive_synthesis.synthesis_temperature: "process_steps[].temperature"
+  abrasive_synthesis.reaction_temperature: "process_steps[].temperature"
+  abrasive_synthesis.reaction_time: "process_steps[].time"
+  abrasive_synthesis.process_steps: process_steps
+  abrasive_synthesis.post_synthesis.recovery.method: separation_method
+  characterization.morphology.particle_size[]: particle_size
+  characterization.morphology.shape: morphology
+  characterization.particle_size: particle_size
+  characterization.crystallite_size: crystallite_size
+  characterization.measurement_method: measurement_method
+  characterization.zeta_potential: zeta_potential
+  characterization.surface_area: surface_area
+  characterization.conductivity: conductivity
+  characterization.surface_functional_groups: surface_functional_groups
+  washing_procedure.cycles: wash_cycles
+  washing_procedure.wash_cycles: wash_cycles
+  washing_procedure.solvents: wash_solvents
+  washing_procedure.wash_solvents: wash_solvents
+  washing_procedure.separation_method: separation_method
+  washing_procedure.final_conductivity: final_conductivity
+  drying_conditions.method: drying_method
+  drying_conditions.drying_method: drying_method
+  drying_conditions.temperature: drying_temperature
+  drying_conditions.time: drying_time
+  doping.element: dopant_element
+  doping.dopant_element: dopant_element
+  doping.concentration: doping_concentration
+  doping.doping_concentration: doping_concentration
+  doping.method: doping_method
+  doping.doping_method: doping_method
+  doping.status: doping_status
+  surface_modification.material: coating_material
+  surface_modification.coating_material: coating_material
+  surface_modification.method: coating_method
+  surface_modification.coating_method: coating_method
+  surface_modification.thickness: shell_thickness
+  surface_modification.shell_thickness: shell_thickness
+  slurry.abrasive_concentration: abrasive_concentration
+  slurry.ph: final_ph
+  slurry.final_ph: final_ph
+  slurry.additives: additives
+  cmp_performance.polishing_pressure: cmp.process.downforce
+  cmp_performance.downforce: cmp.process.downforce
+  cmp_performance.removal_rate: cmp.performance.mrr
+  cmp_performance.mrr: cmp.performance.mrr
+
+labels:
+  particle_size: particle_size
+  average_particle_size: particle_size
+  mean_particle_size: particle_size
+  tem_particle_size: particle_size
+  tem_size: particle_size
+  sem_size: particle_size
+  d_tem: particle_size
+  dls_size: particle_size
+  hydrodynamic_size: particle_size
+  hydrodynamic_diameter: particle_size
+  crystallite_size: crystallite_size
+  xrd_crystallite_size: crystallite_size
+  d_xrd: crystallite_size
+  xrd_size: crystallite_size
+  scherrer_size: crystallite_size
+  zeta_potential: zeta_potential
+  surface_area: surface_area
+  bet_surface_area: surface_area
+  specific_surface_area: surface_area
+  removal_rate: cmp.performance.mrr
+  material_removal_rate: cmp.performance.mrr
+  mrr: cmp.performance.mrr
+  sio2_removal_rate: cmp.performance.mrr
+  oxide_removal_rate: cmp.performance.mrr
+  selectivity: cmp.performance.selectivity
+  wiwnu: cmp.performance.wiwnu
+  within_wafer_nonuniformity: cmp.performance.wiwnu
+  surface_roughness: cmp.performance.roughness
+  rms_roughness: cmp.performance.roughness
+  dishing: cmp.performance.dishing
+  defect_count: cmp.performance.defects
+  viscosity: viscosity

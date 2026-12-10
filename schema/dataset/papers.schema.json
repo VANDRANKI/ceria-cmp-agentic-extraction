@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ceria CMP paper metadata",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "paper_id",
+  "doi",
+  "title",
+  "year",
+  "authors",
+  "zotero_id",
+  "open_access",
+  "modalities_present"
+ ],
+ "properties": {
+  "paper_id": {
+   "type": "string",
+   "pattern": "^(uuid:[0-9a-f-]{36}|sha1:[0-9a-f]{20})$"
+  },
+  "doi": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 5,
+   "maxLength": 300
+  },
+  "year": {
+   "type": "integer",
+   "minimum": 2000,
+   "maximum": 2027
+  },
+  "authors": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "zotero_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "open_access": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "modalities_present": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "text",
+     "table",
+     "figure",
+     "graph",
+     "supplement",
+     "chart"
+    ]
+   }
+  }
+ }
+}

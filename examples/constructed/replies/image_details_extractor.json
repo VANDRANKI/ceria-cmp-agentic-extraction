@@ -1,0 +1,9 @@
+{
+  "chart_type": "bar chart",
+  "x_axis": {"label": "Precipitation temperature"},
+  "y_axis": {"label": "SiO₂ removal rate", "unit": "nm/min"},
+  "bars": [
+    {"sample": "60 °C", "SiO₂ removal rate": "245 nm/min"},
+    {"sample": "RT", "SiO₂ removal rate": "180 nm/min"}
+  ]
+}

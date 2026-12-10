@@ -1,0 +1,80 @@
+# Settings for run_pipeline.py and the stage modules.
+
+paths:
+  data: data          # retrieved PDFs, parsed articles and raw extraction output
+  outputs: outputs    # structured records, evaluation tables and figures
+
+services:
+  retries: 3          # transient API and network failures
+  backoff_seconds: 2.0
+  timeout_seconds: 120
+
+retrieve:
+  zotero:
+    library_type: group     # "user" or "group"
+    collection: null        # key of the curated collection; null reads the whole library
+  # Boolean query. Terms within a group are joined with OR, groups with AND.
+  query_groups:
+    ceria: ["ceria", "ceria synthesis", "cerium oxide", "CeO2"]
+    application: ["chemical mechanical planarization", "chemical mechanical polishing", "CMP"]
+    synthesis: ["hydrothermal", "co-precipitation", "precipitation", "calcination", "sol-gel",
+                "synthesis", "preparation"]
+  screening_model: gpt-4o
+  pdf_min_bytes: 10240
+  title_jaccard_threshold: 0.92
+  preprint_doi_prefixes: ["10.48550", "10.26434", "10.1101", "10.21203", "10.2139/ssrn",
+                          "10.31219", "10.20944", "10.22541"]
+
+# Models used in the paper. If a provider has withdrawn one, set a current model here (see the
+# README).
+parse:
+  model: mistral-ocr-2503         # deprecated by Mistral; alternative OCR 4.1
+
+extract:
+  text_model: gemini-2.5-pro      # master_extractor
+  figure_model: gemini-2.5-pro    # image_details_extractor
+  check_model: gpt-4o             # source check
+  recovery_fields: [synthesis_method, precursor_chemical, particle_size]
+  max_regeneration_attempts: 1
+
+structure:
+  # Expert corrections, applied when the file exists (structure/expert_corrections.py).
+  corrections: data/annotations/corrections.csv
+  room_temperature_c: 25.0
+  pubchem_lookup: true
+  guards:
+    temperature_c: [-20, 1200]
+    ph: [0, 14]
+    concentration_m: [0, 10]
+  hydrothermal_max_temperature_c: 300
+  outlier_sd: 3
+  duplicate_group_key: [paper_id, synthesis_method, precursor_chemical]
+  # Completeness filtering
+  completeness_filter:
+    core_fields:
+      - precursor_chemical
+      - synthesis_method
+      - "process_steps[].temperature.value"
+      - "process_steps[].time.value"
+      - particle_size.value
+      - crystallite_size.value
+    min_populated: 3
+
+evaluation:
+  # Expert annotations (not distributed). Columns are described in evaluation/development_matching.py.
+  annotations: data/annotations/reference_annotations.csv
+  duplicate_band: [0.85, 0.98]
+  # The 12 fields of Table 2. Tolerances are relative to the reference value.
+  fields:
+    precursor_identity:     {label: "Precursor identity", path: precursor_chemical, match: exact}
+    synthesis_method:       {label: "Synthesis method", path: synthesis_method, match: exact}
+    reaction_temperature:   {label: "Reaction temperature", view: reaction_temperature, match: relative, tolerance: 0.05}
+    process_time:           {label: "Process time", view: reaction_time, match: relative, tolerance: 0.05}
+    particle_size:          {label: "Particle size", path: particle_size, match: relative, tolerance: 0.10}
+    crystallite_size:       {label: "Crystallite size", path: crystallite_size, match: relative, tolerance: 0.10}
+    downforce:              {label: "Downforce or polishing pressure", path: cmp.process.downforce, match: relative, tolerance: 0.05}
+    slurry_flow_rate:       {label: "Slurry flow rate", path: cmp.process.flow, match: relative, tolerance: 0.05}
+    platen_speed:           {label: "Platen rotational speed", path: cmp.process.speed, match: relative, tolerance: 0.05}
+    material_removal_rate:  {label: "Material removal rate", path: cmp.performance.mrr, match: relative, tolerance: 0.10}
+    wiwnu:                  {label: "Within-wafer nonuniformity", path: cmp.performance.wiwnu, match: relative, tolerance: 0.10}
+    defect_count:           {label: "Defect count", path: cmp.performance.defects, match: exact}

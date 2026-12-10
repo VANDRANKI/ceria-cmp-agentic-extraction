@@ -1,0 +1,509 @@
+# Field inventory.
+#
+# metadata         the 8 paper metadata fields shared by the samples of one article
+# synthesis        39 field paths
+# characterization 13 field paths
+# slurry           18 field paths
+# cmp              27 field paths (15 process, 12 performance)
+#
+# Counting rule: value and unit entries count separately, an object array summarized
+# in one row (additives[]) counts once, and the process_steps[] container is not counted in
+# addition to its members. Paper metadata and sample identifiers are excluded from the 97.
+#
+# Entry keys
+#   path        canonical field path; "[]" marks an array of objects
+#   type        string, number, integer, boolean, enum, list[str] or list[obj]
+#   values      allowed values of an enum or of a list[str] with a closed set
+#   vocabulary  preferred values of a string field; other values are kept as reported, except
+#               for process_steps[].process, where a name outside the vocabulary is stored as
+#               null with its wording in source_expressions
+#   min, max    numerical guard
+#   guard_unit  unit in which the guard is evaluated; without it the guard applies
+#               to the stored value in any unit
+#   pattern     regular expression for the stored string
+#   members     member fields of a list[obj] entry
+#   meaning     description passed to the extraction agents through the schema
+
+metadata:
+  - path: paper_id
+    type: string
+    pattern: '^(uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|sha1:[0-9a-f]{20})$'
+    meaning: Stable internal ID for the paper (hash or DOI-derived).
+  - path: doi
+    type: string
+    pattern: '(?i)^10\.\d{4,9}/[-._;()/:A-Z0-9]+$'
+    meaning: Digital Object Identifier.
+  - path: title
+    type: string
+    min_length: 5
+    max_length: 300
+    meaning: Paper title.
+  - path: year
+    type: integer
+    min: 2000
+    max: current_year+1
+    meaning: Publication year.
+  - path: authors
+    type: list[str]
+    pattern: '^[^,]+, [^,]+( \*ORCID: \d{4}-\d{4}-\d{4}-\d{3}[\dX])?$'
+    meaning: Ordered list of authors (Last, First).
+  - path: zotero_id
+    type: string
+    pattern: '^([A-Z0-9]{8}|https?://(www\.)?zotero\.org/.+/items/[A-Z0-9]{8})$'
+    meaning: Link to item in Zotero library.
+  - path: open_access
+    type: boolean
+    meaning: Open access indicator.
+  - path: modalities_present
+    type: list[str]
+    values: [text, table, figure, graph, supplement, chart]
+    meaning: Data modalities present.
+
+synthesis:
+  - path: section
+    type: enum
+    values: [Methods, Results, Supplement]
+    meaning: Paper section holding the main description.
+  - path: contains_polish_step
+    type: boolean
+    meaning: Does this record include CMP polishing parameters?
+  - path: precursor_chemical
+    type: string
+    meaning: Primary cerium precursor chemical name/formula.
+  - path: precursor_concentration.value
+    type: number
+    min: 0
+    max: 1.0e+4
+    meaning: Precursor concentration value.
+  - path: precursor_concentration.unit
+    type: enum
+    values: [M, mM, wt%, mol%, g/L]
+    meaning: Precursor concentration unit.
+  - path: precipitant
+    type: string
+    meaning: Base/precipitant chemical, e.g. NH4OH, NaOH, urea.
+  - path: precipitant_concentration.value
+    type: number
+    min: 0
+    max: 1.0e+4
+    meaning: Precipitant concentration value.
+  - path: precipitant_concentration.unit
+    type: enum
+    values: [M, mM, wt%, g/L]
+    meaning: Precipitant concentration unit.
+  - path: molar_ratio
+    type: string
+    pattern: '^\d+(:\d+)+$'
+    meaning: 'Stoichiometric ratio (e.g: Ce:OH−), as a ratio such as 1:2.'
+  - path: synthesis_method
+    type: enum
+    values: [coprecipitation, hydrothermal, sol-gel, calcination, solvothermal, precipitation, other]
+    meaning: Overall synthesis route.
+  - path: "process_steps[].process"
+    type: string
+    vocabulary: [precipitation, milling, centrifugation, filtration, washing, calcination, drying,
+                 aging, stirring, hydrothermal]
+    meaning: Step name from controlled ontology.
+  - path: "process_steps[].temperature.value"
+    type: number
+    min: -20
+    max: 1200
+    guard_unit: "°C"
+    meaning: Step temperature value.
+  - path: "process_steps[].temperature.unit"
+    type: enum
+    values: ["°C", K, "°F"]
+    meaning: Step temperature unit.
+  - path: "process_steps[].time.value"
+    type: number
+    min: 0
+    max: 1.0e+6
+    meaning: Step duration value.
+  - path: "process_steps[].time.unit"
+    type: enum
+    values: [h, min, s]
+    meaning: Step duration unit.
+  - path: "process_steps[].speed.value"
+    type: number
+    min: 0
+    max: 60000
+    meaning: 'Speed (e.g: rpm for centrifuge/milling).'
+  - path: "process_steps[].speed.unit"
+    type: enum
+    values: [rpm]
+    meaning: Speed unit.
+  - path: "process_steps[].cycles"
+    type: integer
+    min: 0
+    max: 100
+    meaning: Number of cycles (washing/centrifuge).
+  - path: "process_steps[].ph"
+    type: number
+    min: 0
+    max: 14
+    meaning: Reported pH associated with a process step, unitless.
+  - path: "process_steps[].atmosphere"
+    type: string
+    vocabulary: [air, N2, Ar, O2, H2, vacuum, inert]
+    meaning: Atmosphere associated with the step.
+  - path: "process_steps[].solvent"
+    type: string
+    vocabulary: [water, DI water, ethanol, ethylene glycol]
+    meaning: Solvent associated with the step.
+  - path: wash_cycles
+    type: integer
+    min: 0
+    max: 100
+    meaning: Total wash cycles.
+  - path: wash_solvents
+    type: list[str]
+    vocabulary: [water, DI water, ethanol, isopropanol, acetone, methanol]
+    meaning: Solvents used during washing.
+  - path: separation_method
+    type: enum
+    values: [centrifugation, filtration, magnetic separation]
+    meaning: Solid/liquid separation method.
+  - path: final_conductivity.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Final conductivity value used to describe the washing procedure.
+  - path: final_conductivity.unit
+    type: string
+    values: ["µS/cm"]
+    meaning: Conductivity unit.
+  - path: drying_method
+    type: enum
+    values: [oven, vacuum, freeze, air drying]
+    meaning: Drying method.
+  - path: drying_temperature.value
+    type: number
+    min: 0
+    max: 300
+    guard_unit: "°C"
+    meaning: Drying temperature.
+  - path: drying_temperature.unit
+    type: string
+    values: ["°C"]
+    meaning: Drying temperature unit.
+  - path: drying_time.value
+    type: number
+    min: 0
+    max: 100
+    guard_unit: h
+    meaning: Drying time value.
+  - path: drying_time.unit
+    type: string
+    values: [h]
+    meaning: Drying time unit.
+  - path: dopant_element
+    type: string
+    pattern: '^[A-Z][a-z]?$'
+    meaning: Dopant element symbol.
+  - path: doping_concentration.value
+    type: number
+    min: 0
+    max: 100
+    meaning: Dopant concentration value.
+  - path: doping_concentration.unit
+    type: string
+    values: [mol%, wt%]
+    meaning: Dopant concentration unit.
+  - path: doping_method
+    type: enum
+    values: [coprecipitation, impregnation, sol-gel, solid-state reaction]
+    meaning: Doping method.
+  - path: coating_material
+    type: string
+    meaning: Surface coating material.
+  - path: coating_method
+    type: enum
+    values: [sol-gel coating, chemical deposition, physical adsorption]
+    meaning: Coating method.
+  - path: shell_thickness.value
+    type: number
+    min: 0
+    max: 1000
+    meaning: Coating thickness.
+  - path: shell_thickness.unit
+    type: string
+    values: [nm]
+    meaning: Coating thickness unit.
+
+characterization:
+  - path: particle_size.value
+    type: number
+    min: 0
+    max: 1.0e+4
+    meaning: Particle size, including aggregation, from microscopy or scattering.
+  - path: particle_size.unit
+    type: enum
+    values: [nm, "µm"]
+    meaning: Particle size unit.
+  - path: measurement_method
+    type: enum
+    values: [TEM, SEM, HR-TEM, FE-SEM, DLS, XRD]
+    meaning: Measurement method. One value per record, not bound to a specific size field.
+  - path: crystallite_size.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Crystallite size, the coherent-domain measure, typically from X-ray line broadening.
+  - path: crystallite_size.unit
+    type: enum
+    values: [nm]
+    meaning: Crystallite size unit.
+  - path: morphology
+    type: string
+    vocabulary: [spherical, cubic, rod, polyhedral, irregular, plate]
+    meaning: Particle shape.
+  - path: zeta_potential.value
+    type: number
+    min: -200
+    max: 200
+    meaning: Zeta potential value, signed.
+  - path: zeta_potential.unit
+    type: enum
+    values: [mV]
+    meaning: Zeta potential unit.
+  - path: surface_area.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Specific surface area value.
+  - path: surface_area.unit
+    type: enum
+    values: ["m^2/g"]
+    meaning: Specific surface area unit.
+  - path: conductivity.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Conductivity of the particle dispersion.
+  - path: conductivity.unit
+    type: enum
+    values: ["µS/cm", mS/cm]
+    meaning: Conductivity unit.
+  - path: surface_functional_groups
+    type: list[str]
+    vocabulary: [OH, NO3, CH3, "COO−"]
+    meaning: Surface functional groups.
+
+slurry:
+  - path: abrasive_concentration.value
+    type: number
+    min: 0
+    max: 100
+    guard_unit: wt%
+    meaning: Abrasive concentration value. The guard applies to the wt% basis only.
+  - path: abrasive_concentration.unit
+    type: enum
+    values: [wt%, M, g/L]
+    meaning: Abrasive concentration unit.
+  - path: solids_content.value
+    type: number
+    min: 0
+    max: 100
+    meaning: Solids content value.
+  - path: solids_content.unit
+    type: enum
+    values: [wt%, vol%]
+    meaning: Solids content unit.
+  - path: ph_control_agent
+    type: string
+    meaning: pH adjusting agent, e.g. KOH, HNO3, NH4OH.
+  - path: "additives[]"
+    type: list[obj]
+    meaning: Slurry additives, each with name, type and concentration.
+    members:
+      - path: name
+        type: string
+        meaning: Additive name.
+      - path: type
+        type: enum
+        values: [oxidiser, complexant, inhibitor, dispersant, surfactant, stabiliser]
+        meaning: Additive function.
+      - path: concentration.value
+        type: number
+        min: 0
+        meaning: Additive concentration value.
+      - path: concentration.unit
+        type: string
+        meaning: Additive concentration unit as reported.
+  - path: viscosity.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Slurry viscosity value.
+  - path: viscosity.unit
+    type: enum
+    values: [cP, "mPa·s"]
+    meaning: Viscosity unit.
+  - path: stability
+    type: string
+    vocabulary: [stable, settles, flocculates]
+    meaning: Slurry dispersion stability.
+  - path: filtration_cutoff.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Filter cutoff size value.
+  - path: filtration_cutoff.unit
+    type: enum
+    values: ["µm", nm]
+    meaning: Filter cutoff size unit.
+  - path: final_ph
+    type: number
+    min: 0
+    max: 14
+    meaning: Final slurry pH, unitless.
+  - path: particle_size_distribution
+    type: string
+    vocabulary: [monomodal, bimodal, broad, narrow]
+    meaning: Particle size distribution descriptor.
+  - path: agglomeration
+    type: string
+    vocabulary: [none, mild, severe]
+    meaning: Degree of agglomeration in the slurry.
+  - path: density.value
+    type: number
+    min: 0
+    max: 10
+    meaning: Slurry density value.
+  - path: density.unit
+    type: enum
+    values: ["g/cm^3"]
+    meaning: Density unit.
+  - path: slurry_conductivity.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Conductivity of the formulated slurry.
+  - path: slurry_conductivity.unit
+    type: enum
+    values: ["µS/cm", mS/cm]
+    meaning: Slurry conductivity unit.
+
+cmp:
+  - path: cmp.process.downforce.value
+    type: number
+    min: 0
+    max: 100
+    meaning: Downforce or polishing pressure in the reported unit, not a single normalized quantity.
+  - path: cmp.process.downforce.unit
+    type: enum
+    values: [psi, kPa, N]
+    meaning: Downforce unit, pressure (psi, kPa) or force (N).
+  - path: cmp.process.speed.value
+    type: number
+    min: 0
+    max: 1000
+    meaning: Platen or rotational speed.
+  - path: cmp.process.speed.unit
+    type: enum
+    values: [rpm]
+    meaning: Platen speed unit.
+  - path: cmp.process.flow.value
+    type: number
+    min: 0
+    max: 1000
+    meaning: Slurry flow rate.
+  - path: cmp.process.flow.unit
+    type: enum
+    values: [mL/min, L/min]
+    meaning: Slurry flow rate unit.
+  - path: cmp.process.polishing_time.value
+    type: number
+    min: 0
+    max: 1.0e+4
+    meaning: Polishing time.
+  - path: cmp.process.polishing_time.unit
+    type: enum
+    values: [min, s]
+    meaning: Polishing time unit.
+  - path: cmp.process.carrier_speed.value
+    type: number
+    min: 0
+    max: 1000
+    meaning: Carrier speed.
+  - path: cmp.process.carrier_speed.unit
+    type: enum
+    values: [rpm]
+    meaning: Carrier speed unit.
+  - path: cmp.process.back_pressure.value
+    type: number
+    min: 0
+    max: 100
+    meaning: Back pressure.
+  - path: cmp.process.back_pressure.unit
+    type: enum
+    values: [psi, kPa]
+    meaning: Back pressure unit.
+  - path: cmp.process.pad_conditioning.value
+    type: number
+    min: 0
+    max: 100
+    meaning: Pad conditioning load in the reported unit, not a single normalized quantity.
+  - path: cmp.process.pad_conditioning.unit
+    type: enum
+    values: [psi, N, lbf]
+    meaning: Pad conditioning unit, pressure (psi) or force (N, lbf).
+  - path: cmp.process.cleaning
+    type: string
+    vocabulary: [brush, megasonic, DI rinse]
+    meaning: Post-CMP cleaning.
+  - path: cmp.performance.mrr.value
+    type: number
+    min: 0
+    max: 1.0e+4
+    meaning: Material removal rate.
+  - path: cmp.performance.mrr.unit
+    type: enum
+    values: [nm/min, "Å/min", "µm/min"]
+    meaning: Material removal rate unit.
+  - path: cmp.performance.wiwnu
+    type: number
+    min: 0
+    max: 100
+    meaning: Within-wafer nonuniformity in percent, no unit slot.
+  - path: cmp.performance.defects
+    type: integer
+    min: 0
+    max: 1.0e+5
+    meaning: Defect count, no unit slot.
+  - path: cmp.performance.dishing.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Dishing.
+  - path: cmp.performance.dishing.unit
+    type: enum
+    values: [nm, "Å"]
+    meaning: Dishing unit.
+  - path: cmp.performance.selectivity
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Removal selectivity, a unitless ratio.
+  - path: cmp.performance.roughness.value
+    type: number
+    min: 0
+    max: 1.0e+3
+    meaning: Surface roughness.
+  - path: cmp.performance.roughness.unit
+    type: enum
+    values: [nm, "Å"]
+    meaning: Roughness unit.
+  - path: cmp.performance.film_stress.value
+    type: number
+    min: -1.0e+4
+    max: 1.0e+4
+    meaning: Film stress, signed.
+  - path: cmp.performance.film_stress.unit
+    type: enum
+    values: [MPa, GPa]
+    meaning: Film stress unit.
+  - path: cmp.performance.endpoint_detection
+    type: string
+    vocabulary: [motor current, optical, timed]
+    meaning: Endpoint detection method.

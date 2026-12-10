@@ -1,0 +1,122 @@
+# Synonyms of enumerated values and controlled-vocabulary terms.
+# Keys are canonical field paths; each canonical term lists the spellings mapped to it.
+# Matching ignores case, hyphens, dash style and repeated spaces. A value that matches no term keeps
+# its reported form; for an enumerated field it is then flagged for review (structure/).
+
+synthesis_method:
+  coprecipitation: [coprecipitation, co-precipitation, co precipitation, chemical coprecipitation,
+                    chemical co-precipitation]
+  hydrothermal: [hydrothermal, hydrothermal synthesis, hydrothermal method, hydrothermal treatment]
+  sol-gel: [sol-gel, sol gel, solgel, sol-gel method]
+  calcination: [calcination, calcination method, direct calcination]
+  solvothermal: [solvothermal, solvothermal synthesis, solvothermal method]
+  precipitation: [precipitation, chemical precipitation, wet chemical precipitation,
+                  homogeneous precipitation, precipitation method]
+  other: [other]
+
+"process_steps[].process":
+  precipitation: [precipitation, coprecipitation, co-precipitation]
+  milling: [milling, ball milling, ball-milling, grinding]
+  centrifugation: [centrifugation, centrifuging, centrifuge]
+  filtration: [filtration, filtering, vacuum filtration]
+  washing: [washing, wash, rinsing]
+  calcination: [calcination, calcining, calcined]
+  drying: [drying, dried, oven drying]
+  aging: [aging, ageing]
+  stirring: [stirring, magnetic stirring, mechanical stirring]
+  hydrothermal: [hydrothermal, hydrothermal treatment, hydrothermal reaction, autoclave treatment]
+
+"process_steps[].atmosphere":
+  air: [air, static air, ambient air]
+  N2: [N2, nitrogen, nitrogen gas]
+  Ar: [Ar, argon]
+  O2: [O2, oxygen]
+  H2: [H2, hydrogen]
+  vacuum: [vacuum]
+  inert: [inert, inert gas, inert atmosphere]
+
+"process_steps[].solvent":
+  water: [water, H2O, distilled water]
+  DI water: [DI water, deionized water, deionised water, D.I. water, DIW]
+  ethanol: [ethanol, EtOH, absolute ethanol]
+  ethylene glycol: [ethylene glycol, EG]
+
+wash_solvents:
+  water: [water, H2O, distilled water]
+  DI water: [DI water, deionized water, deionised water, D.I. water, DIW]
+  ethanol: [ethanol, EtOH, absolute ethanol]
+  isopropanol: [isopropanol, IPA, 2-propanol, isopropyl alcohol]
+  acetone: [acetone]
+  methanol: [methanol, MeOH]
+
+separation_method:
+  centrifugation: [centrifugation, centrifuge, centrifuging]
+  filtration: [filtration, filtering, vacuum filtration]
+  magnetic separation: [magnetic separation]
+
+drying_method:
+  oven: [oven, oven drying, oven-dried, drying oven, oven dried]
+  vacuum: [vacuum, vacuum drying, vacuum oven, vacuum-dried]
+  freeze: [freeze, freeze drying, freeze-drying, freeze-dried, lyophilization]
+  air drying: [air drying, air-dried, air dry, ambient drying]
+
+doping_method:
+  coprecipitation: [coprecipitation, co-precipitation]
+  impregnation: [impregnation, wet impregnation, incipient wetness impregnation]
+  sol-gel: [sol-gel, sol gel]
+  solid-state reaction: [solid-state reaction, solid state reaction, solid-state]
+
+coating_method:
+  sol-gel coating: [sol-gel coating, sol-gel, sol gel coating]
+  chemical deposition: [chemical deposition, chemical precipitation deposition]
+  physical adsorption: [physical adsorption, adsorption]
+
+measurement_method:
+  TEM: [TEM, transmission electron microscopy]
+  SEM: [SEM, scanning electron microscopy]
+  HR-TEM: [HR-TEM, HRTEM, high-resolution TEM, high resolution TEM]
+  FE-SEM: [FE-SEM, FESEM, field-emission SEM, field emission SEM]
+  DLS: [DLS, dynamic light scattering]
+  XRD: [XRD, X-ray diffraction, Scherrer, XRD Scherrer]
+
+morphology:
+  spherical: [spherical, sphere, spheres, quasi-spherical, sphere-like, spherical-like]
+  cubic: [cubic, cube, cubes, nanocubes, cube-like]
+  rod: [rod, rods, nanorods, rod-like]
+  polyhedral: [polyhedral, polyhedra, nanopolyhedra, octahedral, truncated octahedral]
+  irregular: [irregular, irregular shape]
+  plate: [plate, plates, platelets, plate-like]
+
+"additives[].type":
+  oxidiser: [oxidiser, oxidizer, oxidant]
+  complexant: [complexant, complexing agent, chelating agent]
+  inhibitor: [inhibitor, corrosion inhibitor]
+  dispersant: [dispersant, dispersing agent]
+  surfactant: [surfactant]
+  stabiliser: [stabiliser, stabilizer]
+
+stability:
+  stable: [stable]
+  settles: [settles, settling, sedimentation]
+  flocculates: [flocculates, flocculation]
+
+particle_size_distribution:
+  monomodal: [monomodal, unimodal]
+  bimodal: [bimodal]
+  broad: [broad]
+  narrow: [narrow]
+
+agglomeration:
+  none: [none, no agglomeration, non-agglomerated]
+  mild: [mild, slight]
+  severe: [severe, heavy]
+
+cmp.process.cleaning:
+  brush: [brush, brush cleaning, PVA brush]
+  megasonic: [megasonic, megasonic cleaning]
+  DI rinse: [DI rinse, DI water rinse, rinse]
+
+cmp.performance.endpoint_detection:
+  motor current: [motor current, motor-current]
+  optical: [optical, optical endpoint]
+  timed: [timed, fixed time]

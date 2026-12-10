@@ -1,0 +1,65 @@
+# Units and conversions.
+#
+# aliases     canonical unit spelling and the spellings that denote the same unit
+# quantities  fields converted to a canonical unit. The conversions are implemented in
+#             structure/units.py:
+#               temperature   °C   K: x − 273.15   °F: (x − 32) × 5/9
+#               time          h    min: x/60   s: x/3600   day: x × 24
+#               concentration M    mM: x/1000   µM: x/10^6   g/L: x / molar mass (g/mol)
+#               size          nm   µm: x × 1000   Å: x/10   mm: x × 10^6
+# Pressure, force, rotational speed, flow rate and mass keep their reported units. Washing,
+# dispersion and slurry conductivity keep their units and remain separate quantities.
+
+aliases:
+  "°C": ["°C", "℃", "º C", "ºC", "° C", "C", "degC", "deg C", "oC", "celsius", "degrees celsius"]
+  "K": ["K", "kelvin"]
+  "°F": ["°F", "º F", "ºF", "° F", "F", "degF", "fahrenheit"]
+  "h": ["h", "hr", "hrs", "hour", "hours"]
+  "min": ["min", "mins", "minute", "minutes"]
+  "s": ["s", "sec", "secs", "second", "seconds"]
+  "day": ["d", "day", "days"]
+  "M": ["M", "mol/L", "mol L-1", "mol l-1", "mol dm-3", "mol/dm3"]
+  "mM": ["mM", "mmol/L", "mmol L-1", "mmol l-1"]
+  "µM": ["µM", "uM", "umol/L", "µmol/L"]
+  "g/L": ["g/L", "g L-1", "g l-1", "mg/mL", "mg mL-1"]
+  "wt%": ["wt%", "wt.%", "wt %", "wt. %", "% w/w", "w/w%", "mass%"]
+  "mol%": ["mol%", "mol.%", "mol %"]
+  "vol%": ["vol%", "vol.%", "vol %", "% v/v", "v/v%"]
+  "nm": ["nm", "nanometer", "nanometers", "nanometre", "nanometres"]
+  "µm": ["µm", "um", "micron", "microns", "micrometer", "micrometers"]
+  "Å": ["Å", "A", "angstrom", "angstroms"]
+  "mm": ["mm"]
+  "mV": ["mV"]
+  "m^2/g": ["m2/g", "m2 g-1", "m2·g-1", "m^2 g^-1"]
+  "µS/cm": ["µS/cm", "uS/cm", "µS cm-1", "µS·cm-1", "uS cm-1"]
+  "mS/cm": ["mS/cm", "mS cm-1", "mS·cm-1"]
+  "cP": ["cP", "cp", "cps", "centipoise"]
+  "mPa·s": ["mPa·s", "mPa s", "mPa.s", "mPas"]
+  "g/cm^3": ["g/cm3", "g cm-3", "g/mL", "g mL-1", "g/cc"]
+  "rpm": ["rpm", "RPM", "r/min", "rev/min"]
+  "mL/min": ["mL/min", "ml/min", "mL min-1", "ml min-1", "cc/min"]
+  "L/min": ["L/min", "l/min", "L min-1"]
+  "psi": ["psi", "PSI", "lb/in2"]
+  "kPa": ["kPa"]
+  "N": ["N", "newton", "newtons"]
+  "lbf": ["lbf"]
+  "nm/min": ["nm/min", "nm min-1"]
+  "Å/min": ["Å/min", "A/min", "Å min-1"]
+  "µm/min": ["µm/min", "um/min", "µm min-1"]
+  "MPa": ["MPa"]
+  "GPa": ["GPa"]
+  "mV/pH": ["mV/pH"]
+
+quantities:
+  temperature:
+    canonical: "°C"
+    fields: ["process_steps[].temperature", drying_temperature]
+  time:
+    canonical: h
+    fields: ["process_steps[].time", drying_time]
+  concentration:
+    canonical: M
+    fields: [precursor_concentration, precipitant_concentration]
+  size:
+    canonical: nm
+    fields: [particle_size, crystallite_size, shell_thickness]

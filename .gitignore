@@ -1,0 +1,19 @@
+# Credentials
+.env
+
+# Article content and pipeline outputs. Never commit PDFs, OCR text, figure crops or records.
+data/
+outputs/
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and logs
+.vscode/
+.idea/
+*.log

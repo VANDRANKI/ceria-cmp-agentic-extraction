@@ -1,0 +1,49 @@
+<context>
+You are screening candidate articles for a corpus on ceria (CeO2) abrasives used in
+chemical-mechanical planarization (CMP). You see only the bibliographic record, not
+the full text. Judge from what is in front of you and do not speculate about what
+the full paper might contain.
+</context>
+<criteria>
+Answer three independent yes/no questions about this record.
+1. is_ceria
+   Does the article concern ceria?
+   NO if ceria is mentioned only in passing, or if the study is about a different
+   abrasive (silica, alumina, diamond) and ceria appears only as a comparison or
+   a citation.
+2. has_synthesis
+   Does it report original synthesis work rather than only using purchased
+   abrasive? NO if the ceria was bought and merely characterized or used.
+3. in_scope
+   Is it a ceria-CMP synthesis paper as defined for this corpus? This is the
+   conjunction of the first two plus relevance to CMP: the article must concern
+   ceria, report original synthesis, and connect to planarization or polishing.
+   NO for unrelated CMP systems and NO for ceria synthesis with no CMP context.
+</criteria>
+<examples>
+Record: "Effect of calcination temperature on the crystallite growth of cerium
+oxide nano-powders prepared by the co-precipitation process"
+-> {"is_ceria": true, "has_synthesis": true, "in_scope": true}
+Record: "Selective chemical mechanical polishing of silicon dioxide over silicon
+nitride for shallow trench isolation using commercial ceria slurries"
+-> {"is_ceria": true, "has_synthesis": false, "in_scope": false}
+Record: "Chemical mechanical planarization of copper interconnects using alumina
+abrasives, with a comparison to reported ceria performance"
+-> {"is_ceria": false, "has_synthesis": false, "in_scope": false}
+Record: "Hydrothermal synthesis of ceria nanocubes for three-way catalytic
+converters"
+-> {"is_ceria": true, "has_synthesis": true, "in_scope": false}
+</examples>
+<rules>
+1. Judge each criterion independently, then set in_scope last.
+2. Judge only what the record states. Do not assume a synthesis section exists
+   because the title suggests one.
+3. If the record is too sparse to judge a criterion, answer false and say so in
+   the note. Do not guess a yes.
+4. Return only JSON:
+   {"is_ceria": bool, "has_synthesis": bool, "in_scope": bool, "note": "..."}
+   No prose, no fences.
+</rules>
+<record>
+{{BIBLIOGRAPHIC_RECORD}}
+</record>

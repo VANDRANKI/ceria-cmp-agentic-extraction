@@ -1,0 +1,12 @@
+{
+  "paper_id": "sha1:2c0cb5762033865d1f81",
+  "doi": null,
+  "title": "Constructed example article",
+  "year": null,
+  "authors": [],
+  "zotero_id": "EXAMPLE1",
+  "open_access": null,
+  "modalities_present": ["text", "figure"],
+  "markdown": "paper.md",
+  "figures": "figures.json"
+}

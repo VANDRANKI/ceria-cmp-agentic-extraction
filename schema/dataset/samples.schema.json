@@ -1,0 +1,1273 @@
+{
+ "type": "object",
+ "properties": {
+  "section": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "Methods",
+    "Results",
+    "Supplement",
+    null
+   ]
+  },
+  "contains_polish_step": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "precursor_chemical": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "precursor_concentration": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 10000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "M",
+      "g/L",
+      "mM",
+      "mol%",
+      "wt%",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "precipitant": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "precipitant_concentration": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 10000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "M",
+      "g/L",
+      "mM",
+      "wt%",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "molar_ratio": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "synthesis_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "coprecipitation",
+    "hydrothermal",
+    "sol-gel",
+    "calcination",
+    "solvothermal",
+    "precipitation",
+    "other",
+    null
+   ]
+  },
+  "process_steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "process": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "temperature": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": -20.0,
+        "maximum": 1200.0
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "K",
+         "°C",
+         "°F",
+         ""
+        ]
+       }
+      },
+      "required": [
+       "value",
+       "unit"
+      ],
+      "additionalProperties": false
+     },
+     "time": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0.0,
+        "maximum": 1000000.0
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "h",
+         "min",
+         "s",
+         ""
+        ]
+       }
+      },
+      "required": [
+       "value",
+       "unit"
+      ],
+      "additionalProperties": false
+     },
+     "speed": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0.0,
+        "maximum": 60000.0
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "rpm",
+         ""
+        ]
+       }
+      },
+      "required": [
+       "value",
+       "unit"
+      ],
+      "additionalProperties": false
+     },
+     "cycles": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0.0,
+      "maximum": 100.0
+     },
+     "ph": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0.0,
+      "maximum": 14.0
+     },
+     "atmosphere": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "solvent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "process",
+     "temperature",
+     "time",
+     "speed",
+     "cycles",
+     "ph",
+     "atmosphere",
+     "solvent"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "wash_cycles": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0.0,
+   "maximum": 100.0
+  },
+  "wash_solvents": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "items": {
+    "type": "string"
+   }
+  },
+  "separation_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "centrifugation",
+    "filtration",
+    "magnetic separation",
+    null
+   ]
+  },
+  "final_conductivity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "µS/cm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "drying_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "oven",
+    "vacuum",
+    "freeze",
+    "air drying",
+    null
+   ]
+  },
+  "drying_temperature": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 300.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "°C",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "drying_time": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 100.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "h",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "dopant_element": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "doping_concentration": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 100.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "mol%",
+      "wt%",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "doping_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "coprecipitation",
+    "impregnation",
+    "sol-gel",
+    "solid-state reaction",
+    null
+   ]
+  },
+  "coating_material": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "coating_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "sol-gel coating",
+    "chemical deposition",
+    "physical adsorption",
+    null
+   ]
+  },
+  "shell_thickness": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "nm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "particle_size": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 10000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "nm",
+      "µm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "measurement_method": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "TEM",
+    "SEM",
+    "HR-TEM",
+    "FE-SEM",
+    "DLS",
+    "XRD",
+    null
+   ]
+  },
+  "crystallite_size": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "nm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "morphology": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "zeta_potential": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -200.0,
+     "maximum": 200.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "mV",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "surface_area": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "m^2/g",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "conductivity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "mS/cm",
+      "µS/cm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "surface_functional_groups": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "items": {
+    "type": "string"
+   }
+  },
+  "abrasive_concentration": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 100.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "M",
+      "g/L",
+      "wt%",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "solids_content": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 100.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "vol%",
+      "wt%",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "ph_control_agent": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "additives": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "type",
+     "concentration"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "oxidiser",
+       "complexant",
+       "inhibitor",
+       "dispersant",
+       "surfactant",
+       "stabiliser",
+       null
+      ]
+     },
+     "concentration": {
+      "type": "object",
+      "required": [
+       "value",
+       "unit"
+      ],
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "unit": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "viscosity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "cP",
+      "mPa·s",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "stability": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "filtration_cutoff": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "nm",
+      "µm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "final_ph": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0.0,
+   "maximum": 14.0
+  },
+  "particle_size_distribution": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "agglomeration": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "density": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 10.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "g/cm^3",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "slurry_conductivity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0.0,
+     "maximum": 1000.0
+    },
+    "unit": {
+     "type": "string",
+     "enum": [
+      "mS/cm",
+      "µS/cm",
+      ""
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "cmp": {
+   "type": "object",
+   "properties": {
+    "process": {
+     "type": "object",
+     "properties": {
+      "downforce": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 100.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "N",
+          "kPa",
+          "psi",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "speed": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 1000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "rpm",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "flow": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 1000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "L/min",
+          "mL/min",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "polishing_time": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 10000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "min",
+          "s",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "carrier_speed": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 1000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "rpm",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "back_pressure": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 100.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "kPa",
+          "psi",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "pad_conditioning": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 100.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "N",
+          "lbf",
+          "psi",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "cleaning": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "downforce",
+      "speed",
+      "flow",
+      "polishing_time",
+      "carrier_speed",
+      "back_pressure",
+      "pad_conditioning",
+      "cleaning"
+     ],
+     "additionalProperties": false
+    },
+    "performance": {
+     "type": "object",
+     "properties": {
+      "mrr": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 10000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "nm/min",
+          "µm/min",
+          "Å/min",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "wiwnu": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0.0,
+       "maximum": 100.0
+      },
+      "defects": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0.0,
+       "maximum": 100000.0
+      },
+      "dishing": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 1000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "nm",
+          "Å",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "selectivity": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0.0,
+       "maximum": 1000.0
+      },
+      "roughness": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0.0,
+         "maximum": 1000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "nm",
+          "Å",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "film_stress": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": -10000.0,
+         "maximum": 10000.0
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "GPa",
+          "MPa",
+          ""
+         ]
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      "endpoint_detection": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "mrr",
+      "wiwnu",
+      "defects",
+      "dishing",
+      "selectivity",
+      "roughness",
+      "film_stress",
+      "endpoint_detection"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "process",
+    "performance"
+   ],
+   "additionalProperties": false
+  },
+  "sample_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "paper_id": {
+   "type": "string",
+   "pattern": "^(uuid:[0-9a-f-]{36}|sha1:[0-9a-f]{20})$"
+  },
+  "source_expressions": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "section",
+  "contains_polish_step",
+  "precursor_chemical",
+  "precursor_concentration",
+  "precipitant",
+  "precipitant_concentration",
+  "molar_ratio",
+  "synthesis_method",
+  "process_steps",
+  "wash_cycles",
+  "wash_solvents",
+  "separation_method",
+  "final_conductivity",
+  "drying_method",
+  "drying_temperature",
+  "drying_time",
+  "dopant_element",
+  "doping_concentration",
+  "doping_method",
+  "coating_material",
+  "coating_method",
+  "shell_thickness",
+  "particle_size",
+  "measurement_method",
+  "crystallite_size",
+  "morphology",
+  "zeta_potential",
+  "surface_area",
+  "conductivity",
+  "surface_functional_groups",
+  "abrasive_concentration",
+  "solids_content",
+  "ph_control_agent",
+  "additives",
+  "viscosity",
+  "stability",
+  "filtration_cutoff",
+  "final_ph",
+  "particle_size_distribution",
+  "agglomeration",
+  "density",
+  "slurry_conductivity",
+  "cmp",
+  "sample_id",
+  "paper_id",
+  "source_expressions"
+ ],
+ "additionalProperties": false,
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ceria CMP sample record"
+}

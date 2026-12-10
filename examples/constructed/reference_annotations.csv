@@ -1,0 +1,20 @@
+paper_id,reference_sample,precursor_chemical,molar_ratio,synthesis_temperature,field,value,unit
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,precursor_identity,Ce(NO3)3·6H2O,
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,synthesis_method,precipitation,
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,reaction_temperature,333.15,K
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,process_time,360,min
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,crystallite_size,18,nm
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,downforce,4,psi
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,slurry_flow_rate,150,mL/min
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,platen_speed,93,rpm
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,material_removal_rate,250,nm/min
+sha1:2c0cb5762033865d1f81,A,Ce(NO3)3·6H2O,1:3,60 °C,wiwnu,3.5,%
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,precursor_identity,Ce(NO3)3·6H2O,
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,synthesis_method,precipitation,
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,reaction_temperature,RT,
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,process_time,6,h
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,particle_size,20–40,nm
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,downforce,4,psi
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,slurry_flow_rate,150,mL/min
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,platen_speed,93,rpm
+sha1:2c0cb5762033865d1f81,B,Ce(NO3)3·6H2O,1:3,RT,material_removal_rate,180,nm/min

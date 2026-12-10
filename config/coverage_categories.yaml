@@ -1,0 +1,106 @@
+# Field coverage categories of Figure 5.
+# The eligible population is every record linked to a CMP polishing experiment
+# (contains_polish_step true); each bar is the share of those records in which the category is
+# populated. A category is populated when any of its conditions holds for a record.
+# A condition names a field path, or a process step operation with an optional step field.
+# The derived doping status is computed by common/record_views.py.
+# Combined bars (drying, coating, additives, process environment, washing cycles) count a record
+# once when any of their fields is populated.
+
+a:
+  title: Precursor and doping
+  color: "#4B6886"
+  categories:
+    Precursor identity: [precursor_chemical]
+    Doping status: [{derived: doping_status}]
+    Precipitant: [precipitant]
+    Molar ratio: [molar_ratio]
+    Precursor concentration: [precursor_concentration.value]
+    Dopant element: [dopant_element]
+    Dopant concentration: [doping_concentration.value]
+    Doping method: [doping_method]
+b:
+  title: Synthesis conditions
+  color: "#4B6886"
+  categories:
+    Synthesis method: [synthesis_method]
+    Recorded temperature: ["process_steps[].temperature.value"]
+    Process time: ["process_steps[].time.value"]
+    Process environment: ["process_steps[].atmosphere", "process_steps[].solvent"]
+    Stirring: [{step: stirring}]
+    pH: ["process_steps[].ph"]
+    Solvent: ["process_steps[].solvent"]
+    Aging time: [{step: aging, field: time.value}]
+c:
+  title: Postprocessing and surface
+  color: "#4B6886"
+  categories:
+    Calcination: [{step: calcination}]
+    Washing solvents: [wash_solvents]
+    Separation method: [separation_method]
+    Drying temperature/time: [drying_temperature.value, drying_time.value,
+                              {step: drying, field: temperature.value}, {step: drying, field: time.value}]
+    Washing cycles: [wash_cycles, {step: washing, field: cycles}]
+    Drying method: [drying_method]
+    Coating: [coating_material, coating_method]
+    Shell thickness: [shell_thickness.value]
+d:
+  title: Characterization
+  color: "#4B6886"
+  categories:
+    Particle size: [particle_size.value]
+    Morphology: [morphology]
+    Measurement method: [measurement_method]
+    Crystallite size: [crystallite_size.value]
+    Surface area: [surface_area.value]
+    Zeta potential: [zeta_potential.value]
+    Functional groups: [surface_functional_groups]
+    Conductivity: [conductivity.value]
+e:
+  title: Slurry composition
+  color: "#6B6F74"
+  categories:
+    Abrasive concentration: [abrasive_concentration.value]
+    Additives: ["additives[]"]
+    pH/ionic control: [ph_control_agent]
+    Dispersant: [{additive: dispersant}]
+    Oxidizer: [{additive: oxidiser}]
+    Complexant: [{additive: complexant}]
+    Inhibitor: [{additive: inhibitor}]
+    Solids content: [solids_content.value]
+f:
+  title: Slurry properties
+  color: "#6B6F74"
+  categories:
+    Final pH: [final_ph]
+    Viscosity: [viscosity.value]
+    Particle-size distribution: [particle_size_distribution]
+    Stability: [stability]
+    Filtration cutoff: [filtration_cutoff.value]
+    Agglomeration: [agglomeration]
+    Conductivity: [slurry_conductivity.value]
+    Density: [density.value]
+g:
+  title: CMP conditions
+  color: "#7A6957"
+  categories:
+    Polishing time: [cmp.process.polishing_time.value]
+    Platen speed: [cmp.process.speed.value]
+    Slurry flow: [cmp.process.flow.value]
+    Downforce: [cmp.process.downforce.value]
+    Carrier speed: [cmp.process.carrier_speed.value]
+    Cleaning: [cmp.process.cleaning]
+    Back pressure: [cmp.process.back_pressure.value]
+    Pad conditioning: [cmp.process.pad_conditioning.value]
+h:
+  title: CMP outcomes
+  color: "#7A6957"
+  categories:
+    Material removal rate: [cmp.performance.mrr.value]
+    Selectivity: [cmp.performance.selectivity]
+    Within-wafer nonuniformity: [cmp.performance.wiwnu]
+    Endpoint detection: [cmp.performance.endpoint_detection]
+    Surface/roughness: [cmp.performance.roughness.value]
+    Film stress: [cmp.performance.film_stress.value]
+    Defects/scratches: [cmp.performance.defects]
+    Dishing/erosion: [cmp.performance.dishing.value]

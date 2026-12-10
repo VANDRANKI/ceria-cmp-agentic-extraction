@@ -1,0 +1,571 @@
+[
+  {
+    "sample_id": "Ce3+_1:3_60C",
+    "paper_id": "sha1:2c0cb5762033865d1f81",
+    "section": "Methods",
+    "precursor_chemical": "Ce(NO₃)₃·6H₂O",
+    "precursor_concentration": {
+      "value": 0.5,
+      "unit": "M"
+    },
+    "precipitant": "NH₄OH",
+    "precipitant_concentration": {
+      "value": null,
+      "unit": ""
+    },
+    "molar_ratio": "1:3",
+    "synthesis_method": "precipitation",
+    "process_steps": [
+      {
+        "process": "precipitation",
+        "temperature": {
+          "value": 60.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 6.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": 400.0,
+          "unit": "rpm"
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "centrifugation",
+        "temperature": {
+          "value": null,
+          "unit": ""
+        },
+        "time": {
+          "value": null,
+          "unit": ""
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "washing",
+        "temperature": {
+          "value": null,
+          "unit": ""
+        },
+        "time": {
+          "value": null,
+          "unit": ""
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": 3,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "drying",
+        "temperature": {
+          "value": 80.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 12.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "calcination",
+        "temperature": {
+          "value": 500.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 3.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": "air",
+        "solvent": null
+      }
+    ],
+    "wash_cycles": 3,
+    "wash_solvents": [
+      "ethanol",
+      "DI water"
+    ],
+    "separation_method": "centrifugation",
+    "final_conductivity": {
+      "value": 1.5,
+      "unit": "µS/cm"
+    },
+    "drying_method": "oven",
+    "drying_temperature": {
+      "value": 80.0,
+      "unit": "°C"
+    },
+    "drying_time": {
+      "value": 12.0,
+      "unit": "h"
+    },
+    "dopant_element": null,
+    "doping_concentration": {
+      "value": null,
+      "unit": ""
+    },
+    "doping_method": null,
+    "coating_material": "CeO₂₋δ",
+    "coating_method": "sol-gel coating",
+    "shell_thickness": {
+      "value": 9.0,
+      "unit": "nm"
+    },
+    "particle_size": {
+      "value": null,
+      "unit": ""
+    },
+    "measurement_method": "XRD",
+    "crystallite_size": {
+      "value": 18.0,
+      "unit": "nm"
+    },
+    "morphology": "spherical",
+    "zeta_potential": {
+      "value": 35.0,
+      "unit": "mV"
+    },
+    "surface_area": {
+      "value": null,
+      "unit": ""
+    },
+    "conductivity": {
+      "value": null,
+      "unit": ""
+    },
+    "surface_functional_groups": null,
+    "solids_content": {
+      "value": null,
+      "unit": ""
+    },
+    "abrasive_concentration": {
+      "value": 1.0,
+      "unit": "wt%"
+    },
+    "ph_control_agent": "HNO₃",
+    "additives": [
+      {
+        "name": "poly(acrylic acid)",
+        "type": "dispersant",
+        "concentration": {
+          "value": 0.1,
+          "unit": "wt%"
+        }
+      }
+    ],
+    "viscosity": {
+      "value": null,
+      "unit": ""
+    },
+    "stability": null,
+    "filtration_cutoff": {
+      "value": null,
+      "unit": ""
+    },
+    "final_ph": 4.0,
+    "particle_size_distribution": null,
+    "agglomeration": null,
+    "density": {
+      "value": null,
+      "unit": ""
+    },
+    "slurry_conductivity": {
+      "value": null,
+      "unit": ""
+    },
+    "cmp": {
+      "process": {
+        "downforce": {
+          "value": 4.0,
+          "unit": "psi"
+        },
+        "speed": {
+          "value": 93.0,
+          "unit": "rpm"
+        },
+        "flow": {
+          "value": 150.0,
+          "unit": "mL/min"
+        },
+        "polishing_time": {
+          "value": 60.0,
+          "unit": "s"
+        },
+        "carrier_speed": {
+          "value": 87.0,
+          "unit": "rpm"
+        },
+        "back_pressure": {
+          "value": null,
+          "unit": ""
+        },
+        "pad_conditioning": {
+          "value": null,
+          "unit": ""
+        },
+        "cleaning": null
+      },
+      "performance": {
+        "mrr": {
+          "value": 245.0,
+          "unit": "nm/min"
+        },
+        "wiwnu": 3.5,
+        "defects": null,
+        "dishing": {
+          "value": null,
+          "unit": ""
+        },
+        "selectivity": null,
+        "roughness": {
+          "value": null,
+          "unit": ""
+        },
+        "film_stress": {
+          "value": null,
+          "unit": ""
+        },
+        "endpoint_detection": null
+      }
+    },
+    "contains_polish_step": true,
+    "source_expressions": {
+      "final_conductivity": {
+        "original": "<1.5 µS/cm",
+        "kind": "bound"
+      },
+      "shell_thickness": {
+        "original": "approximately 8–10 nm",
+        "kind": "midpoint",
+        "note": "approximate range"
+      },
+      "molar_ratio": {
+        "original": "Ce:OH = 1:3",
+        "kind": "reported"
+      },
+      "particle_size": {
+        "original": "18.0 nm",
+        "kind": "annotated",
+        "note": "18 nm is the XRD Scherrer crystallite size; the article reports no particle size for sample A"
+      }
+    }
+  },
+  {
+    "sample_id": "Ce3+_1:3_RT",
+    "paper_id": "sha1:2c0cb5762033865d1f81",
+    "section": "Methods",
+    "precursor_chemical": "Ce(NO₃)₃·6H₂O",
+    "precursor_concentration": {
+      "value": 0.5,
+      "unit": "M"
+    },
+    "precipitant": "NH₄OH",
+    "precipitant_concentration": {
+      "value": null,
+      "unit": ""
+    },
+    "molar_ratio": "1:3",
+    "synthesis_method": "precipitation",
+    "process_steps": [
+      {
+        "process": "precipitation",
+        "temperature": {
+          "value": 25.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 6.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": 400.0,
+          "unit": "rpm"
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "centrifugation",
+        "temperature": {
+          "value": null,
+          "unit": ""
+        },
+        "time": {
+          "value": null,
+          "unit": ""
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "washing",
+        "temperature": {
+          "value": null,
+          "unit": ""
+        },
+        "time": {
+          "value": null,
+          "unit": ""
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": 3,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "drying",
+        "temperature": {
+          "value": 80.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 12.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      },
+      {
+        "process": "calcination",
+        "temperature": {
+          "value": 700.0,
+          "unit": "°C"
+        },
+        "time": {
+          "value": 2.0,
+          "unit": "h"
+        },
+        "speed": {
+          "value": null,
+          "unit": ""
+        },
+        "cycles": null,
+        "ph": null,
+        "atmosphere": null,
+        "solvent": null
+      }
+    ],
+    "wash_cycles": 3,
+    "wash_solvents": [
+      "ethanol",
+      "DI water"
+    ],
+    "separation_method": "centrifugation",
+    "final_conductivity": {
+      "value": 1.5,
+      "unit": "µS/cm"
+    },
+    "drying_method": "oven",
+    "drying_temperature": {
+      "value": 80.0,
+      "unit": "°C"
+    },
+    "drying_time": {
+      "value": 12.0,
+      "unit": "h"
+    },
+    "dopant_element": "Sm",
+    "doping_concentration": {
+      "value": 0.75,
+      "unit": "mol%"
+    },
+    "doping_method": "impregnation",
+    "coating_material": null,
+    "coating_method": null,
+    "shell_thickness": {
+      "value": null,
+      "unit": ""
+    },
+    "particle_size": {
+      "value": 30.0,
+      "unit": "nm"
+    },
+    "measurement_method": "DLS",
+    "crystallite_size": {
+      "value": null,
+      "unit": ""
+    },
+    "morphology": null,
+    "zeta_potential": {
+      "value": -28.0,
+      "unit": "mV"
+    },
+    "surface_area": {
+      "value": null,
+      "unit": ""
+    },
+    "conductivity": {
+      "value": 1.2,
+      "unit": "mS/cm"
+    },
+    "surface_functional_groups": null,
+    "solids_content": {
+      "value": null,
+      "unit": ""
+    },
+    "abrasive_concentration": {
+      "value": 1.0,
+      "unit": "wt%"
+    },
+    "ph_control_agent": "HNO₃",
+    "additives": [
+      {
+        "name": "poly(acrylic acid)",
+        "type": "dispersant",
+        "concentration": {
+          "value": 0.1,
+          "unit": "wt%"
+        }
+      }
+    ],
+    "viscosity": {
+      "value": null,
+      "unit": ""
+    },
+    "stability": null,
+    "filtration_cutoff": {
+      "value": null,
+      "unit": ""
+    },
+    "final_ph": 4.0,
+    "particle_size_distribution": "bimodal",
+    "agglomeration": null,
+    "density": {
+      "value": null,
+      "unit": ""
+    },
+    "slurry_conductivity": {
+      "value": null,
+      "unit": ""
+    },
+    "cmp": {
+      "process": {
+        "downforce": {
+          "value": 4.0,
+          "unit": "psi"
+        },
+        "speed": {
+          "value": 93.0,
+          "unit": "rpm"
+        },
+        "flow": {
+          "value": 150.0,
+          "unit": "mL/min"
+        },
+        "polishing_time": {
+          "value": 60.0,
+          "unit": "s"
+        },
+        "carrier_speed": {
+          "value": 87.0,
+          "unit": "rpm"
+        },
+        "back_pressure": {
+          "value": null,
+          "unit": ""
+        },
+        "pad_conditioning": {
+          "value": null,
+          "unit": ""
+        },
+        "cleaning": null
+      },
+      "performance": {
+        "mrr": {
+          "value": 180.0,
+          "unit": "nm/min"
+        },
+        "wiwnu": null,
+        "defects": null,
+        "dishing": {
+          "value": null,
+          "unit": ""
+        },
+        "selectivity": null,
+        "roughness": {
+          "value": null,
+          "unit": ""
+        },
+        "film_stress": {
+          "value": null,
+          "unit": ""
+        },
+        "endpoint_detection": null
+      }
+    },
+    "contains_polish_step": true,
+    "source_expressions": {
+      "process_steps[0].temperature": {
+        "original": "RT",
+        "kind": "assumed",
+        "note": "room temperature taken as 25 °C"
+      },
+      "final_conductivity": {
+        "original": "<1.5 µS/cm",
+        "kind": "bound"
+      },
+      "doping_concentration": {
+        "original": "0.5–1.0 mol%",
+        "kind": "midpoint"
+      },
+      "particle_size": {
+        "original": "20–40 nm",
+        "kind": "midpoint"
+      },
+      "molar_ratio": {
+        "original": "Ce:OH = 1:3",
+        "kind": "reported"
+      }
+    }
+  }
+]

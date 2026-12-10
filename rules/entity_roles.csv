@@ -1,0 +1,34 @@
+canonical,category,host_group,pubchem_name,mass_formula
+Ce(NO₃)₃·6H₂O,cerium_precursor,nitrate,cerium(III) nitrate hexahydrate,Ce(NO3)3·6H2O
+Ce(NO₃)₃,cerium_precursor,nitrate,cerium(III) nitrate,
+"Cerium(III) nitrate, hydration unspecified",cerium_precursor,nitrate,cerium(III) nitrate,
+Ce₂(CO₃)₃·8H₂O,cerium_precursor,carbonate,cerium(III) carbonate,Ce2(CO3)3·8H2O
+Ce₂(CO₃)₃,cerium_precursor,carbonate,cerium(III) carbonate,
+Ce₂(CO₃)₃·xH₂O,cerium_precursor,carbonate,cerium(III) carbonate hydrate,
+"Cerium(III) carbonate, hydration unspecified",cerium_precursor,carbonate,cerium(III) carbonate,
+CeCl₃·7H₂O,cerium_precursor,chloride,cerium(III) chloride heptahydrate,CeCl3·7H2O
+CeCl₃,cerium_precursor,chloride,cerium(III) chloride,
+"Cerium(III) chloride, hydration unspecified",cerium_precursor,chloride,cerium(III) chloride,
+(NH₄)₂Ce(NO₃)₆,cerium_precursor,ammonium_cerium_nitrate,ammonium cerium(IV) nitrate,(NH4)2Ce(NO3)6
+Ce(SO₄)₂,cerium_precursor,,cerium(IV) sulfate,
+Ce(SO₄)₂·4H₂O,cerium_precursor,,cerium(IV) sulfate tetrahydrate,Ce(SO4)2·4H2O
+Ce(CH₃COO)₃,cerium_precursor,,cerium(III) acetate,
+CeO₂,product,,cerium dioxide,CeO2
+"cerium salt, unspecified",cerium_precursor,,,
+NH₄OH,precipitant,,ammonium hydroxide,NH4OH
+NaOH,precipitant,,sodium hydroxide,NaOH
+KOH,precipitant,,potassium hydroxide,KOH
+urea,precipitant,,urea,CO(NH2)2
+hexamethylenetetramine,precipitant,,hexamethylenetetramine,C6H12N4
+(NH₄)₂CO₃,precipitant,,ammonium carbonate,(NH4)2CO3
+NH₄HCO₃,precipitant,,ammonium bicarbonate,NH4HCO3
+Na₂CO₃,precipitant,,sodium carbonate,Na2CO3
+H₂O₂,reagent,,hydrogen peroxide,H2O2
+HNO₃,reagent,,nitric acid,HNO3
+Sm(NO₃)₃·6H₂O,dopant_precursor,,samarium(III) nitrate hexahydrate,Sm(NO3)3·6H2O
+La(NO₃)₃·6H₂O,dopant_precursor,,lanthanum(III) nitrate hexahydrate,La(NO3)3·6H2O
+Y(NO₃)₃·6H₂O,dopant_precursor,,yttrium(III) nitrate hexahydrate,Y(NO3)3·6H2O
+Gd(NO₃)₃·6H₂O,dopant_precursor,,gadolinium(III) nitrate hexahydrate,Gd(NO3)3·6H2O
+Pr(NO₃)₃·6H₂O,dopant_precursor,,praseodymium(III) nitrate hexahydrate,Pr(NO3)3·6H2O
+Nd(NO₃)₃·6H₂O,dopant_precursor,,neodymium(III) nitrate hexahydrate,Nd(NO3)3·6H2O
+ZrOCl₂·8H₂O,dopant_precursor,,zirconium oxychloride octahydrate,ZrOCl2·8H2O
