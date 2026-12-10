@@ -18,6 +18,7 @@ fixed schema of 97 scientific field paths.
 
 ```
 run_pipeline.py   runs the stages in order, or the constructed example
+Makefile          shortcuts for the common commands
 config/           models, thresholds, tolerances and Figure 5 categories
 prompts/          screening, extraction, regeneration, recovery and checking prompts, word for word as in the paper
 schema/           field inventory, Pydantic models, the extraction schema, and the
@@ -29,6 +30,7 @@ evaluation/       annotation support (Table 2), development matching, and the sc
                   duplicate and sample count checks
 analysis/         Figures 2 to 5
 examples/         a constructed article that runs without any published article, and input templates
+notebooks/        a walkthrough of the constructed example
 tests/            unit tests and the constructed example
 ```
 
@@ -111,6 +113,10 @@ python run_pipeline.py --example
 python -m unittest discover -s tests -t .
 ```
 
+or `make example` and `make test`. `notebooks/walkthrough.ipynb` goes through the same example
+step by step, showing a structured record, its source expressions, the review items and two of
+the figures (`pip install notebook` to open it).
+
 The example replays stored agent replies for a small constructed article. One of its samples
 stores the same 18 nm value as particle size and crystallite size. The source check flags it
 and an expert correction removes the particle size. The result is checked against
@@ -128,6 +134,9 @@ python -m schema.dataset_check --samples samples.json --papers papers.json
 python -m analysis.fig2_precursor_distributions --samples samples.json --raw raw/raw_records.json --out figures
 python -m analysis.fig4_temperature_size --samples samples.json --out figures
 ```
+
+With make, `make check figures SAMPLES=samples.json PAPERS=papers.json RAW=raw/raw_records.json`
+checks the copy and draws Figures 2 to 5.
 
 ## Citation
 
